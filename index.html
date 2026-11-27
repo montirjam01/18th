@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifikasi Usia 18+ & Jam Digital</title>
-    <!-- Memuat Tailwind CSS untuk styling yang modern dan responsif -->
+    <title>Verifikasi Identitas & Jam Digital</title>
+    <!-- Memuat Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Memuat Google Fonts: Inter untuk teks bersih dan JetBrains Mono untuk jam digital -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Memuat Font Inter & JetBrains Mono untuk Jam Digital -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -21,214 +21,286 @@
         }
     </script>
 </head>
-<body class="bg-white text-slate-800 min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-red-100 selection:text-red-700">
+<body class="bg-white text-slate-900 min-h-screen flex items-center justify-center p-4 sm:p-8 antialiased selection:bg-slate-900 selection:text-white">
 
-    <!-- Kontainer Utama -->
-    <main class="w-full max-w-md bg-white border border-slate-200 rounded-3xl shadow-sm p-6 sm:p-8 flex flex-col items-center text-center transition-all">
+    <!-- Kontainer Utama Melebar (Desktop Layout) -->
+    <main class="w-full max-w-6xl bg-white border border-slate-200 rounded-3xl shadow-sm p-6 sm:p-10 lg:p-14 transition-all">
         
-        <!-- Bagian 1: Foto Profil (Dapat Diganti) & Nama (Dapat Diganti) -->
-        <div class="pb-6 border-b border-slate-100 flex flex-col items-center w-full">
-            <!-- Wrapper Foto Profil -->
-            <div class="relative group cursor-pointer" onclick="triggerImageUpload()" title="Klik untuk mengganti foto profil">
-                <img 
-                    id="profile-image" 
-                    src="https://placehold.co/150x150/f1f5f9/475569?text=Foto" 
-                    alt="Foto Profil" 
-                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-slate-200 shadow-sm transition-transform duration-200 group-hover:scale-105"
-                >
-                <!-- Ikon Kamera Overlay saat Hover / Mobile Badge -->
-                <div class="absolute bottom-0 right-0 bg-slate-900 text-white p-2 rounded-full shadow-md border-2 border-white transition-transform duration-200 group-hover:scale-110">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                        <circle cx="12" cy="13" r="4"></circle>
-                    </svg>
-                </div>
-                <!-- Input File Tersembunyi -->
-                <input type="file" id="image-input" accept="image/*" class="hidden" onchange="handleImageChange(event)">
-            </div>
-            <span class="text-[11px] text-slate-400 mt-2">Ketuk foto untuk mengganti</span>
-
-            <!-- Wrapper Nama yang Dapat Diedit -->
-            <div class="mt-4 w-full flex flex-col items-center">
-                <!-- Mode Tampilan Nama -->
-                <div id="name-display-container" class="flex items-center justify-center gap-2 group cursor-pointer px-3 py-1.5 rounded-xl hover:bg-slate-50 transition-colors" onclick="enableNameEdit()" title="Klik untuk mengganti nama">
-                    <h2 id="user-name" class="text-lg sm:text-xl font-bold text-slate-900 break-words">
-                        Nama Pengguna
-                    </h2>
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 group-hover:text-slate-700 transition-colors shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                    </svg>
-                </div>
-
-                <!-- Mode Input Edit Nama (Tersembunyi secara default) -->
-                <div id="name-edit-container" class="hidden w-full max-w-xs flex items-center gap-2 mt-1">
-                    <input 
-                        type="text" 
-                        id="name-input" 
-                        class="w-full px-3 py-1.5 text-center font-semibold text-slate-900 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-slate-900 focus:border-transparent text-base"
-                        placeholder="Masukkan nama..."
-                        maxlength="35"
-                        onkeydown="handleNameKeyPress(event)"
+        <!-- Grid 3 Kolom Melebar pada layar Desktop (lg:grid-cols-12) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+            
+            <!-- BAGIAN KIRI: Foto Profil & Nama Pengguna (4 Kolom) -->
+            <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-center lg:items-start text-center sm:text-left gap-5 border-b lg:border-b-0 lg:border-r border-slate-100 pb-8 lg:pb-0 lg:pr-8">
+                
+                <!-- Wrapper Foto Profil Interaktif -->
+                <div class="relative group cursor-pointer" onclick="openProfileModal()" title="Klik untuk ganti foto">
+                    <img 
+                        id="profileImage" 
+                        src="https://placehold.co/200x200/f1f5f9/334155?text=USER" 
+                        onerror="this.src='https://placehold.co/200x200/f1f5f9/334155?text=USER'"
+                        alt="Foto Profil" 
+                        class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-slate-200 shadow-sm group-hover:border-slate-900 transition-all"
                     >
+                    <!-- Overlay Ikon Kamera saat hover -->
+                    <div class="absolute inset-0 bg-slate-900/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Nama Pengguna & Tombol Edit -->
+                <div class="flex flex-col items-center sm:items-start">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-1">Pengguna Terdaftar</span>
+                    <div class="flex items-center gap-2">
+                        <h1 id="displayName" class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Nama Pengguna</h1>
+                        <button 
+                            onclick="openProfileModal()" 
+                            class="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+                            title="Ubah Nama & Foto"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                            </svg>
+                        </button>
+                    </div>
                     <button 
-                        onclick="saveName()" 
-                        class="px-3 py-1.5 bg-slate-900 text-white text-sm font-medium rounded-xl hover:bg-slate-800 active:scale-95 transition-all shrink-0"
+                        onclick="openProfileModal()" 
+                        class="mt-2 text-xs font-medium text-slate-500 hover:text-slate-900 underline underline-offset-4 transition-colors"
                     >
-                        Simpan
+                        Ganti Foto / Nama
                     </button>
                 </div>
             </div>
-        </div>
 
-        <!-- Bagian 2: Jam Digital & Tanggal (Di Tengah Setelah Nama Pengguna) -->
-        <div class="w-full py-6 border-b border-slate-100">
-            <div id="digital-clock" class="font-mono text-4xl sm:text-5xl font-bold tracking-tight text-slate-900">
-                00:00:00
-            </div>
-            <div id="date-display" class="text-xs sm:text-sm font-medium text-slate-400 mt-1.5 uppercase tracking-wider">
-                Memuat tanggal...
-            </div>
-        </div>
-
-        <!-- Bagian 3: Lencana 18+ dan Peringatan Identitas -->
-        <div class="w-full pt-6 flex flex-col items-center">
-            <!-- Lencana 18+ -->
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-red-50 border-2 border-red-600 text-red-600 font-extrabold text-2xl tracking-tighter shadow-xs mb-4">
-                18+
+            <!-- BAGIAN TENGAH: Jam Digital Real-Time (4 Kolom) -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center text-center py-4 lg:py-0">
+                <span class="text-xs font-semibold uppercase tracking-widest text-slate-400 mb-2">Waktu Saat Ini</span>
+                <div id="digitalClock" class="font-mono text-4xl sm:text-5xl xl:text-6xl font-bold text-slate-900 tracking-tighter">
+                    00:00:00
+                </div>
+                <div id="dateDisplay" class="mt-2 text-sm font-medium text-slate-500">
+                    Memuat tanggal...
+                </div>
             </div>
 
-            <!-- Pesan Peringatan Utama -->
-            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl px-4 py-3.5 w-full">
-                <p class="text-sm sm:text-base font-extrabold text-slate-900 tracking-wide uppercase leading-snug">
+            <!-- BAGIAN KANAN: Peringatan 18+ & Teks Identitas (4 Kolom) -->
+            <div class="lg:col-span-4 flex flex-col items-center lg:items-end text-center lg:text-right border-t lg:border-t-0 lg:border-l border-slate-100 pt-8 lg:pt-0 lg:pl-8">
+                
+                <!-- Badge 18+ -->
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border-4 border-red-600 bg-red-50 text-red-600 font-extrabold text-2xl tracking-tighter mb-4 shadow-xs">
+                    18+
+                </div>
+
+                <!-- Teks Peringatan -->
+                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 uppercase tracking-wide leading-snug">
                     MOHON TUNJUKAN KARTU INDENTITAS ANDA
+                </h2>
+                <p class="mt-1.5 text-xs text-slate-500 max-w-xs">
+                    Akses terbatas hanya untuk pengguna dewasa. Pastikan identitas sesuai dengan profil di samping.
                 </p>
             </div>
-        </div>
 
+        </div>
     </main>
 
-    <!-- Notifikasi Toast Sederhana (Pengganti alert) -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
-        Perubahan disimpan
+    <!-- MODAL PENGATURAN PROFIL (Ganti Nama & Foto via URL atau File) -->
+    <div id="profileModal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50 transition-opacity">
+        <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-xl">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
+                <h3 class="text-lg font-bold text-slate-900">Pengaturan Profil</h3>
+                <button onclick="closeProfileModal()" class="text-slate-400 hover:text-slate-900 p-1 rounded-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfile(event)" class="space-y-4">
+                <!-- Input Nama -->
+                <div>
+                    <label for="inputName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Nama Pengguna</label>
+                    <input 
+                        type="text" 
+                        id="inputName" 
+                        placeholder="Masukkan nama Anda..." 
+                        class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-slate-900 transition-colors"
+                        required
+                    >
+                </div>
+
+                <!-- Pilihan Metode Ganti Foto -->
+                <div>
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Ganti Foto Profil</label>
+                    <div class="grid grid-cols-2 gap-2 mb-3">
+                        <button type="button" id="tabUrl" onclick="switchPhotoTab('url')" class="py-2 px-3 text-xs font-semibold rounded-lg border border-slate-900 bg-slate-900 text-white transition-all">
+                            Gunakan URL
+                        </button>
+                        <button type="button" id="tabFile" onclick="switchPhotoTab('file')" class="py-2 px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all">
+                            Unggah File
+                        </button>
+                    </div>
+
+                    <!-- Input URL Gambar -->
+                    <div id="urlInputContainer">
+                        <input 
+                            type="url" 
+                            id="inputPhotoUrl" 
+                            placeholder="https://contoh.com/foto.jpg" 
+                            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:bg-white focus:border-slate-900 transition-colors"
+                        >
+                    </div>
+
+                    <!-- Input File Lokal -->
+                    <div id="fileInputContainer" class="hidden">
+                        <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-slate-200 border-dashed rounded-xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors">
+                            <div class="flex flex-col items-center justify-center pt-3 pb-3">
+                                <span id="fileNameLabel" class="text-xs font-medium text-slate-600">Klik untuk pilih gambar dari perangkat</span>
+                                <span class="text-[11px] text-slate-400 mt-0.5">JPG, PNG, WEBP</span>
+                            </div>
+                            <input id="inputPhotoFile" type="file" accept="image/*" class="hidden" onchange="handleFileSelect(event)" />
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Pesan Error / Info -->
+                <p id="modalMessage" class="text-xs text-red-600 hidden"></p>
+
+                <!-- Tombol Aksi -->
+                <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeProfileModal()" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2 text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 rounded-xl transition-colors">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </form>
+        </div>
     </div>
 
+    <!-- SCRIPT LOGIKA JAM DIGITAL & PENGATURAN PROFIL -->
     <script>
-        /**
-         * 1. LOGIKA JAM DIGITAL & TANGGAL REAL-TIME
-         */
+        // State untuk menyimpan metode foto aktif & file sementara
+        let currentPhotoTab = 'url';
+        let selectedFileObjectUrl = null;
+
+        // 1. Fungsi Jam Digital Real-Time
         function updateClock() {
             const now = new Date();
             
-            // Format Waktu (HH:MM:SS)
+            // Format Jam:Menit:Detik (24 Jam)
             const hours = String(now.getHours()).padStart(2, '0');
             const minutes = String(now.getMinutes()).padStart(2, '0');
             const seconds = String(now.getSeconds()).padStart(2, '0');
-            document.getElementById('digital-clock').textContent = `${hours}:${minutes}:${seconds}`;
+            
+            document.getElementById('digitalClock').textContent = `${hours}:${minutes}:${seconds}`;
 
             // Format Tanggal Bahasa Indonesia
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            document.getElementById('date-display').textContent = now.toLocaleDateString('id-ID', options);
+            document.getElementById('dateDisplay').textContent = now.toLocaleDateString('id-ID', options);
         }
 
-        // Jalankan jam langsung saat dimuat dan perbarui setiap 1 detik
+        // Jalankan jam langsung dan perbarui tiap 1 detik
         updateClock();
         setInterval(updateClock, 1000);
 
-        /**
-         * 2. LOGIKA GANTI FOTO PROFIL
-         */
-        function triggerImageUpload() {
-            document.getElementById('image-input').click();
+        // 2. Fungsi Modal Pengaturan Profil
+        const modal = document.getElementById('profileModal');
+        const displayNameEl = document.getElementById('displayName');
+        const profileImageEl = document.getElementById('profileImage');
+        const inputNameEl = document.getElementById('inputName');
+        const inputPhotoUrlEl = document.getElementById('inputPhotoUrl');
+        const modalMessageEl = document.getElementById('modalMessage');
+
+        function openProfileModal() {
+            inputNameEl.value = displayNameEl.textContent;
+            modalMessageEl.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        function handleImageChange(event) {
-            const file = event.target.files[0];
-            if (!file) return;
+        function closeProfileModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
-            // Validasi tipe file harus gambar
-            if (!file.type.startsWith('image/')) {
-                showToast('Harap pilih file gambar yang valid.');
+        // Beralih antara tab URL dan File
+        function switchPhotoTab(tab) {
+            currentPhotoTab = tab;
+            const tabUrlBtn = document.getElementById('tabUrl');
+            const tabFileBtn = document.getElementById('tabFile');
+            const urlContainer = document.getElementById('urlInputContainer');
+            const fileContainer = document.getElementById('fileInputContainer');
+
+            if (tab === 'url') {
+                tabUrlBtn.className = 'py-2 px-3 text-xs font-semibold rounded-lg border border-slate-900 bg-slate-900 text-white transition-all';
+                tabFileBtn.className = 'py-2 px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all';
+                urlContainer.classList.remove('hidden');
+                fileContainer.classList.add('hidden');
+            } else {
+                tabFileBtn.className = 'py-2 px-3 text-xs font-semibold rounded-lg border border-slate-900 bg-slate-900 text-white transition-all';
+                tabUrlBtn.className = 'py-2 px-3 text-xs font-semibold rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition-all';
+                fileContainer.classList.remove('hidden');
+                urlContainer.classList.add('hidden');
+            }
+        }
+
+        // Menangani pemilihan file dari komputer/HP
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (!file.type.startsWith('image/')) {
+                    showModalError('Harap pilih file gambar yang valid.');
+                    return;
+                }
+                document.getElementById('fileNameLabel').textContent = file.name;
+                // Membuat Object URL sementara untuk menampilkan gambar lokal
+                if (selectedFileObjectUrl) {
+                    URL.revokeObjectURL(selectedFileObjectUrl);
+                }
+                selectedFileObjectUrl = URL.createObjectURL(file);
+            }
+        }
+
+        function showModalError(msg) {
+            modalMessageEl.textContent = msg;
+            modalMessageEl.classList.remove('hidden');
+        }
+
+        // Menyimpan perubahan Nama dan Foto Profil
+        function saveProfile(event) {
+            event.preventDefault();
+            
+            const newName = inputNameEl.value.trim();
+            if (!newName) {
+                showModalError('Nama pengguna tidak boleh kosong.');
                 return;
             }
 
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const imageData = e.target.result;
-                document.getElementById('profile-image').src = imageData;
-                
-                // Simpan ke localStorage agar tidak hilang saat di-refresh
-                try {
-                    localStorage.setItem('custom_profile_pic', imageData);
-                    showToast('Foto profil berhasil diperbarui');
-                } catch (err) {
-                    // Jika ukuran gambar terlalu besar untuk localStorage, tetap tampilkan di sesi ini
-                    showToast('Foto diperbarui (ukuran terlalu besar untuk disimpan permanen)');
+            // Perbarui Nama
+            displayNameEl.textContent = newName;
+
+            // Perbarui Foto sesuai metode yang dipilih
+            if (currentPhotoTab === 'url') {
+                const newUrl = inputPhotoUrlEl.value.trim();
+                if (newUrl) {
+                    profileImageEl.src = newUrl;
                 }
-            };
-            reader.readAsDataURL(file);
-        }
-
-        /**
-         * 3. LOGIKA GANTI NAMA
-         */
-        function enableNameEdit() {
-            const currentName = document.getElementById('user-name').textContent.trim();
-            const inputEl = document.getElementById('name-input');
-            
-            inputEl.value = currentName === 'Nama Pengguna' ? '' : currentName;
-            
-            document.getElementById('name-display-container').classList.add('hidden');
-            document.getElementById('name-edit-container').classList.remove('hidden');
-            inputEl.focus();
-        }
-
-        function saveName() {
-            const inputEl = document.getElementById('name-input');
-            const newName = inputEl.value.trim() || 'Nama Pengguna';
-            
-            document.getElementById('user-name').textContent = newName;
-            localStorage.setItem('custom_profile_name', newName);
-            
-            document.getElementById('name-edit-container').classList.add('hidden');
-            document.getElementById('name-display-container').classList.remove('hidden');
-            showToast('Nama berhasil diperbarui');
-        }
-
-        function handleNameKeyPress(event) {
-            if (event.key === 'Enter') {
-                saveName();
-            } else if (event.key === 'Escape') {
-                document.getElementById('name-edit-container').classList.add('hidden');
-                document.getElementById('name-display-container').classList.remove('hidden');
+            } else if (currentPhotoTab === 'file') {
+                if (selectedFileObjectUrl) {
+                    profileImageEl.src = selectedFileObjectUrl;
+                }
             }
+
+            closeProfileModal();
         }
 
-        /**
-         * 4. NOTIFIKASI TOAST & MEMUAT DATA TERSIMPAN
-         */
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.remove('opacity-0');
-            
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add('opacity-0');
-            }, 2500);
-        }
-
-        // Muat data foto dan nama dari localStorage saat halaman dibuka
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedName = localStorage.getItem('custom_profile_name');
-            const savedPic = localStorage.getItem('custom_profile_pic');
-
-            if (savedName) {
-                document.getElementById('user-name').textContent = savedName;
-            }
-            if (savedPic) {
-                document.getElementById('profile-image').src = savedPic;
+        // Tutup modal jika mengklik area luar kotak modal
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeProfileModal();
             }
         });
     </script>
